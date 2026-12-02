@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKY Loading</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #05070c;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.loader {
+  text-align: center;
+}
+
+.profile {
+  width: 160px;
+  height: 160px;
+  margin: auto auto 30px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile img {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #42d9ff;
+  box-shadow: 0 0 30px #168dff;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  border: 4px solid rgba(255,255,255,.08);
+  border-top-color: #42d9ff;
+  border-right-color: #168dff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+h2 {
+  letter-spacing: 6px;
+  font-size: 25px;
+}
+
+p {
+  margin-top: 15px;
+  color: #53d8ff;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.bar {
+  width: 200px;
+  height: 3px;
+  background: #182332;
+  margin: 25px auto 0;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #42d9ff;
+  box-shadow: 0 0 15px #42d9ff;
+  animation: load 2.5s ease forwards;
+}
+
+@keyframes load {
+  to { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+<div class="loader">
+  <div class="profile">
+    <div class="spinner"></div>
+    <img src="profile.jpg" alt="LOCKY">
+  </div>
+
+  <h2>LOCKY</h2>
+  <p>INITIALIZING PORTFOLIO...</p>
+
+  <div class="bar">
+    <div class="progress"></div>
+  </div>
+</div>
+</body>
+</html>
+

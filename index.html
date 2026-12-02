@@ -799,11 +799,11 @@ revealOnScroll();
 const music = document.getElementById("music");
 const musicButton = document.getElementById("musicButton");
 
-function toggleMusic(){
+async function toggleMusic(){
 
   if(music.paused){
 
-    music.play();
+    await music.play();
 
     musicButton.textContent = "⏸ PAUSE MUSIC";
 

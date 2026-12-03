@@ -515,6 +515,41 @@ footer{
 </style>
 </head>
 
+<div id="digital-clock">00:00:00</div>
+
+<style>
+#digital-clock {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-family: monospace;
+    font-size: 18px;
+    backdrop-filter: blur(8px);
+}
+</style>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    const time = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
+
+    document.getElementById('digital-clock').textContent = time;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
 <body>
 <div id="loading-screen">
     <div class="loader-container">

@@ -396,9 +396,18 @@ footer{
   }
 
   nav div:last-child{
-    display:none;
-  }
+  display:flex;
+  gap:12px;
+  max-width:calc(100vw - 110px);
+  overflow-x:auto;
+  white-space:nowrap;
+}
 
+nav a{
+  margin-left:0;
+  font-size:11px;
+  flex-shrink:0;
+}
   .hero h1{
     letter-spacing:6px;
   }

@@ -117,21 +117,21 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
   </audio>
 </div> 
 <div class="menu">
-  <a class="card" href="#" onclick="openPage('profil.html');return false;">
+<a class="card" href="profil.html">
    <div class="number">01 / PROFILE</div>
    <h2>Profil</h2>
    <p>Kenali identitas, keahlian, pengalaman, dan proyek Locky.</p>
    <span class="open">BUKA HALAMAN →</span>
   </a>
 
-  <a class="card" href="#" onclick="openPage('apps.html');return false;">
+  <a class="card" href="apps.html">
    <div class="number">02 / APPLICATIONS</div>
    <h2>Apps</h2>
    <p>Jelajahi kumpulan aplikasi, tools, dan berbagai proyek digital.</p>
    <span class="open">BUKA HALAMAN →</span>
   </a>
 
-  <a class="card" href="#" onclick="openPage('quran.html');return false;">
+  <a class="card" href="quran.html">
    <div class="number">03 / QURAN DIGITAL</div>
    <h2>Al-Qur'an</h2>
    <p>Baca surat Al-Qur'an lengkap dengan terjemahan dan audio.</p>
@@ -140,10 +140,7 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
  </div>
 
  <footer>© 2026 LOCKY PORTFOLIO · ALL RIGHTS RESERVED</footer>
-<div id="pageViewer" style="display:none;width:100%;height:85vh;margin-top:25px;border:1px solid #173b4b;border-radius:18px;overflow:hidden;">
-  <button onclick="goHome()" style="padding:12px 22px;background:#007bff;color:white;border:0;border-radius:10px;margin:10px;cursor:pointer;">← KEMBALI KE MENU</button>
-  <iframe id="contentFrame" src="" style="width:100%;height:calc(100% - 60px);border:0;background:#05070c;"></iframe>
-</div>
+
 </div>
 <script>
 const globalMusic = document.getElementById("globalMusic");
@@ -160,26 +157,6 @@ function toggleMusic(){
     globalMusic.pause();
     musicButton.textContent = "🎵 PLAY MUSIC";
   }
-}
-function openPage(page){
-  document.querySelector(".menu").style.display="none";
-  document.querySelector("footer").style.display="none";
-  document.querySelector("h1").style.display="none";
-  document.querySelector(".desc").style.display="none";
-  document.querySelector(".logo").style.display="none";
-  document.getElementById("pageViewer").style.display="block";
-  document.getElementById("contentFrame").src=page;
-  window.scrollTo(0,0);
-}
-
-function goHome(){
-  document.getElementById("contentFrame").src="";
-  document.getElementById("pageViewer").style.display="none";
-  document.querySelector(".menu").style.display="grid";
-  document.querySelector("footer").style.display="block";
-  document.querySelector("h1").style.display="block";
-  document.querySelector(".desc").style.display="block";
-  document.querySelector(".logo").style.display="block";
 }
 
 window.addEventListener("message",function(event){

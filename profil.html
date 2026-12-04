@@ -565,8 +565,14 @@ setInterval(updateClock, 1000);
     <a href="#proyek">Proyek</a>
 <a href="#" onclick="parent.openPage('apps.html');return false;">Apps</a>
 <a href="#" onclick="parent.openPage('quran.html');return false;">Al-Qur'an</a>
+    <button id="pageMusicButton" onclick="togglePageMusic()" style="margin:8px;padding:9px 14px;border:1px solid #00d9ff;border-radius:8px;background:#071522;color:#00d9ff;font-weight:bold;cursor:pointer;">🎵 PLAY MUSIC</button>
   </div>
 </nav>
+
+<audio id="pageMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 
 <!-- HERO -->
 <header class="hero">
@@ -923,3 +929,21 @@ window.addEventListener("scroll",revealOnScroll);
 revealOnScroll();
 
 
+
+<script>
+const pageMusic = document.getElementById("pageMusic");
+const pageMusicButton = document.getElementById("pageMusicButton");
+
+function togglePageMusic(){
+  if(pageMusic.paused){
+    pageMusic.play().then(()=>{
+      pageMusicButton.textContent = "⏸ PAUSE MUSIC";
+    }).catch(()=>{
+      pageMusicButton.textContent = "🎵 PLAY MUSIC";
+    });
+  }else{
+    pageMusic.pause();
+    pageMusicButton.textContent = "🎵 PLAY MUSIC";
+  }
+}
+</script>

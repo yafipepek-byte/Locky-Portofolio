@@ -1,3 +1,27 @@
+
+<style>
+.back-portfolio{
+  display:flex;
+  justify-content:center;
+  padding:30px 15px 45px;
+}
+.back-portfolio a{
+  display:inline-block;
+  padding:14px 25px;
+  border:1px solid #00d9ff;
+  border-radius:30px;
+  color:#00d9ff;
+  text-decoration:none;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.back-portfolio a:hover{
+  background:#00d9ff;
+  color:#050816;
+  box-shadow:0 0 20px #00d9ff;
+}
+</style>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -846,6 +870,14 @@ setInterval(updateClock, 1000);
     dan bertanggung jawab dalam setiap amanah.”
   </p>
 
+</div>
+
+
+<!-- BACK TO PORTFOLIO -->
+<div class="back-portfolio">
+  <a href="index.html" onclick="if(window.parent !== window){window.parent.goHome();return false;}">
+    ← KEMBALI KE PORTOFOLIO
+  </a>
 </div>
 
 <!-- FOOTER -->

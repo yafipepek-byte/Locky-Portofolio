@@ -45,43 +45,34 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
  .card h2{margin:15px 0 8px}
  footer{margin-top:40px}
 }
-#loading-screen{
- position:fixed;inset:0;background:#050816;
- z-index:99999;display:flex;justify-content:center;
- align-items:center;text-align:center;color:white;
- transition:opacity .7s;
+#loader{
+ position:fixed;inset:0;background:#02040d;
+ z-index:999999;transition:opacity .8s ease,visibility .8s;
 }
-.loader-container{text-align:center}
-.profile-wrapper{
- width:190px;height:190px;margin:0 auto 30px;
- position:relative;display:flex;align-items:center;
- justify-content:center;
+#loader.selesai{opacity:0;visibility:hidden}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+#loader .isi{
+ position:absolute;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:24px;gap:10px;
 }
-.spinner{
- position:absolute;width:190px;height:190px;
- border-radius:50%;border:4px solid transparent;
- border-top:4px solid #00d9ff;
- border-right:4px solid #0077ff;
- box-shadow:0 0 15px #00bfff;
- animation:spin 1.5s linear infinite;
+#loader h1{font-size:clamp(22px,5vw,40px);font-weight:700;color:#fff}
+#loader h2{
+ font-size:clamp(24px,6vw,44px);font-weight:700;color:#2f6bff;
+ text-shadow:0 0 18px rgba(47,107,255,.7)
 }
-.profile{
- width:150px;height:150px;border-radius:50%;
- object-fit:cover;border:3px solid #00bfff;
- box-shadow:0 0 25px #008cff;position:relative;z-index:2;
+#loader .bar-wrap{width:min(260px,70vw);margin-top:14px}
+#loader .bar-info{
+ display:flex;justify-content:space-between;font-size:12px;
+ color:#cfe3ff;margin-bottom:6px
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-#loading-screen h2{color:#00d9ff;letter-spacing:4px}
-#loading-screen p{margin-top:12px;letter-spacing:3px;color:#aaa}
-.progress{
- width:220px;height:4px;background:#17243a;
- margin:25px auto;overflow:hidden;
+#loader .bar{height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#loader .bar i{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,#2f6bff,#cfe3ff);
+ box-shadow:0 0 10px #2f6bff
 }
-.progress-bar{
- height:100%;width:0;background:#00d9ff;
- animation:loading 3s linear forwards;
-}
-@keyframes loading{to{width:100%}}
+@media(prefers-reduced-motion:reduce){#loader{transition:none}}
 .music-global{
   margin:25px auto 30px;
   display:flex;
@@ -127,6 +118,19 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
 </style>
 </head>
 <body>
+
+<div id="loader">
+ <canvas id="cv"></canvas>
+ <div class="isi">
+  <h1>WELCOME TO</h1>
+  <h2>LOCKY PORTFOLIO</h2>
+  <div class="bar-wrap">
+   <div class="bar-info"><span>Loading</span><span id="persen">0%</span></div>
+   <div class="bar"><i id="isiBar"></i></div>
+  </div>
+ </div>
+</div>
+
 <div class="container" id="menuScreen">
  <div class="logo">LOCKY PORTFOLIO</div>
  <h1>WELCOME TO <span>LOCKY</span></h1>
@@ -206,6 +210,101 @@ function goHome(){
   document.getElementById("menuScreen").style.display="block";
 }
 </script>
+
+<script>
+(function(){
+ const DURASI_MS=4500;
+ const cv=document.getElementById("cv");
+ const ctx=cv.getContext("2d");
+ const loader=document.getElementById("loader");
+ const elPersen=document.getElementById("persen");
+ const elBar=document.getElementById("isiBar");
+ let W,H,bintang=[],petir=[],tSambar=0,selesai=false,raf;
+
+ function ukuran(){
+  const d=window.devicePixelRatio||1;
+  W=cv.width=innerWidth*d;
+  H=cv.height=innerHeight*d;
+  bintang=[];
+  for(let i=0;i<140;i++){
+   bintang.push({x:Math.random()*W,y:Math.random()*H,
+    r:Math.random()*1.4*d+.3,k:Math.random()*6});
+  }
+ }
+ addEventListener("resize",ukuran);
+ ukuran();
+
+ function bolt(x1,y1,x2,y2,geser,hasil){
+  if(geser<4){hasil.push([x1,y1,x2,y2]);return;}
+  const mx=(x1+x2)/2+(Math.random()-.5)*geser;
+  const my=(y1+y2)/2+(Math.random()-.5)*geser*.4;
+  bolt(x1,y1,mx,my,geser/2,hasil);
+  bolt(mx,my,x2,y2,geser/2,hasil);
+  if(Math.random()<.12&&geser>20){
+   bolt(mx,my,mx+(Math.random()-.5)*geser*3,
+    my+Math.random()*H*.25,geser/2,hasil);
+  }
+ }
+
+ function sambar(){
+  const hasil=[];
+  const x=W*(.3+Math.random()*.4);
+  bolt(x,0,x+(Math.random()-.5)*W*.3,H,W*.25,hasil);
+  petir.push({seg:hasil,umur:1});
+ }
+
+ function gambar(t){
+  ctx.clearRect(0,0,W,H);
+  for(const b of bintang){
+   ctx.globalAlpha=.4+.6*Math.abs(Math.sin(t/700+b.k));
+   ctx.fillStyle="#cfe3ff";
+   ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.283);ctx.fill();
+  }
+  if(t>tSambar){sambar();tSambar=t+500+Math.random()*700;}
+  for(let p=petir.length-1;p>=0;p--){
+   const s=petir[p];
+   ctx.globalAlpha=s.umur*.08;
+   ctx.fillStyle="rgb(180,210,255)";
+   ctx.fillRect(0,0,W,H);
+   ctx.globalAlpha=s.umur;
+   ctx.lineCap="round";
+   ctx.strokeStyle="rgba(180,210,255,.9)";
+   ctx.shadowColor="#2f6bff";
+   ctx.shadowBlur=25;
+   ctx.lineWidth=3*(devicePixelRatio||1);
+   ctx.beginPath();
+   for(const a of s.seg){
+    ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);
+   }
+   ctx.stroke();
+   ctx.shadowBlur=0;
+   ctx.strokeStyle="#fff";
+   ctx.lineWidth=1.2*(devicePixelRatio||1);
+   ctx.stroke();
+   s.umur-=.045;
+   if(s.umur<=0)petir.splice(p,1);
+  }
+  ctx.globalAlpha=1;
+ }
+
+ const mulai=performance.now();
+ function loop(now){
+  const t=now-mulai;
+  gambar(t);
+  const persen=Math.min(100,Math.round(t/DURASI_MS*100));
+  elPersen.textContent=persen+"%";
+  elBar.style.width=persen+"%";
+  if(persen>=100&&!selesai){
+   selesai=true;
+   setTimeout(()=>loader.classList.add("selesai"),300);
+   setTimeout(()=>cancelAnimationFrame(raf),1200);
+  }
+  if(!selesai||t<DURASI_MS+1200)raf=requestAnimationFrame(loop);
+ }
+ raf=requestAnimationFrame(loop);
+})();
+</script>
+
 </body>
 </html>
 

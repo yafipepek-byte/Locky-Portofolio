@@ -1,4 +1,3 @@
-cat > quran.html <<'EOF'
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -128,9 +127,9 @@ footer{
 <nav>
  <div class="logo">LOCKY<span class="cyan">.</span></div>
  <div>
-  <a href="index.html">Profil</a>
-  <a href="apps.html">Apps</a>
-  <a href="quran.html" class="cyan">Al-Qur'an</a>
+  <a href="#" onclick="parent.goHome();return false;">Profil</a>
+  <a href="#" onclick="parent.openPage('apps.html');return false;">Apps</a>
+  <a href="#" onclick="return false;" class="cyan">Al-Qur'an</a>
  </div>
 </nav>
 
@@ -246,6 +245,7 @@ function playAudio(url,button){
  if(player.src===url&&!player.paused){player.pause();button.textContent='▶ Putar';return}
  player.pause();
  player.src=url;
+ if(window.parent!==window){parent.postMessage({type:"QURAN_AUDIO_PLAY"},"*");}
  player.play().then(()=>button.textContent='Ⅱ Jeda').catch(()=>alert('Audio tidak dapat diputar.'));
  player.onended=()=>button.textContent='▶ Putar';
 }

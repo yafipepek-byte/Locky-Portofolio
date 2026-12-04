@@ -19,9 +19,6 @@ nav a:hover{color:#fff}
 
 #digital-clock{position:fixed;top:75px;right:20px;z-index:999;padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.65);color:white;font-family:monospace;font-size:15px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)}
 
-.music{position:fixed;right:20px;bottom:20px;z-index:1000}
-.music button{border:1px solid rgba(255,255,255,.15);background:rgba(10,15,25,.8);color:white;padding:12px 16px;border-radius:50px;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 0 20px rgba(0,180,255,.15)}
-.music button:hover{box-shadow:0 0 25px rgba(0,180,255,.4)}
 
 .hero{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 20px 60px}
 .hero-content{max-width:900px;animation:heroIn 1.2s ease}
@@ -112,18 +109,12 @@ footer a{color:#4dd9ff;text-decoration:none}
 <nav>
   <div class="logo">LOCKY</div>
   <div>
-    <a href="index.html">Portfolio</a>
+    <a href="#" onclick="parent.goHome();return false;">Portfolio</a>
     <a href="#catalog">Apps Store</a>
     <a href="#information">Informasi</a>
   </div>
 </nav>
 
-<div class="music">
-  <button onclick="toggleMusic()" id="musicButton">🎵 PLAY MUSIC</button>
-  <audio id="music" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-</div>
 
 <header class="hero">
   <div class="hero-content">
@@ -182,7 +173,7 @@ footer a{color:#4dd9ff;text-decoration:none}
 <footer>
   LOCKY APPS © 2026<br>
   PERSONAL DIGITAL COLLECTION<br>
-  <a href="index.html">← KEMBALI KE PORTOFOLIO</a>
+  <a href="#" onclick="parent.goHome();return false;">← KEMBALI KE PORTOFOLIO</a>
 </footer>
 
 <script>
@@ -262,16 +253,6 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,1000);
 
-function toggleMusic(){
- const music=document.getElementById("music");
- const button=document.getElementById("musicButton");
- if(music.paused){
-  music.play().then(()=>button.textContent="⏸ PAUSE MUSIC").catch(()=>button.textContent="▶ TAP TO PLAY");
- }else{
-  music.pause();
-  button.textContent="🎵 PLAY MUSIC";
- }
-}
 
 function reveal(){
  document.querySelectorAll(".reveal").forEach(el=>{

@@ -72,29 +72,6 @@ nav a:hover{
   color:#fff;
 }
 
-/* MUSIC */
-.music{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:1000;
-}
-
-.music button{
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(10,15,25,.8);
-  color:white;
-  padding:12px 16px;
-  border-radius:50px;
-  cursor:pointer;
-  backdrop-filter:blur(10px);
-  box-shadow:0 0 20px rgba(0,180,255,.15);
-}
-
-.music button:hover{
-  box-shadow:0 0 25px rgba(0,180,255,.4);
-}
-
 /* HERO */
 .hero{
   min-height:100vh;
@@ -585,21 +562,10 @@ setInterval(updateClock, 1000);
     <a href="#skill">Keahlian</a>
     <a href="#pengalaman">Pengalaman</a>
     <a href="#proyek">Proyek</a>
-<a href="apps.html">Apps</a>
-<a href="quran.html">Al-Qur'an</a>
+<a href="#" onclick="parent.openPage('apps.html');return false;">Apps</a>
+<a href="#" onclick="parent.openPage('quran.html');return false;">Al-Qur'an</a>
   </div>
 </nav>
-
-<!-- MUSIC -->
-<div class="music">
-  <button onclick="toggleMusic()" id="musicButton">
-    🎵 PLAY MUSIC
-  </button>
-
-  <audio id="music" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-</div>
 
 <!-- HERO -->
 <header class="hero">
@@ -956,124 +922,3 @@ window.addEventListener("scroll",revealOnScroll);
 revealOnScroll();
 
 
-/* MUSIC */
-
-const music = document.getElementById("music");
-const musicButton = document.getElementById("musicButton");
-
-async function toggleMusic(){
-
-  if(music.paused){
-
-    await music.play();
-
-    musicButton.textContent = "⏸ PAUSE MUSIC";
-
-  }else{
-
-    music.pause();
-
-    musicButton.textContent = "🎵 PLAY MUSIC";
-
-  }
-
-}
-
-
-/* PARTICLES */
-
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-
-function resizeCanvas(){
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-}
-
-resizeCanvas();
-
-window.addEventListener("resize",resizeCanvas);
-
-for(let i=0;i<70;i++){
-
-  particles.push({
-
-    x:Math.random()*window.innerWidth,
-    y:Math.random()*window.innerHeight,
-    size:Math.random()*2+0.5,
-    speedX:(Math.random()-0.5)*0.4,
-    speedY:(Math.random()-0.5)*0.4
-
-  });
-
-}
-
-function animateParticles(){
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  particles.forEach(p => {
-
-    p.x += p.speedX;
-    p.y += p.speedY;
-
-    if(p.x < 0 || p.x > canvas.width)
-      p.speedX *= -1;
-
-    if(p.y < 0 || p.y > canvas.height)
-      p.speedY *= -1;
-
-    ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fillStyle="rgba(90,210,255,.6)";
-    ctx.fill();
-
-  });
-
-  requestAnimationFrame(animateParticles);
-
-}
-
-animateParticles();
-
-</script>
-<script>
-setTimeout(function() {
-    document.getElementById("loading-screen").style.display = "none";
-}, 3000);
-</script>
-<a href="apps.html" class="next-page">GESER HALAMAN →</a>
-</body>
-<style>
-.next-page{
-    display:block;
-    width:max-content;
-    margin:60px auto 30px;
-    padding:12px 24px;
-    border:1px solid #4dd9ff;
-    border-radius:12px;
-    color:#4dd9ff;
-    text-decoration:none;
-    font-size:13px;
-    letter-spacing:1px;
-    transition:.3s;
-}
-
-.next-page:hover{
-    background:#4dd9ff;
-    color:#000;
-}
-</style>
-</html>

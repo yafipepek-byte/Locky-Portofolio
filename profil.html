@@ -568,24 +568,8 @@ setInterval(updateClock, 1000);
   </div>
 </nav>
 
-<audio id="pageMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-<button id="pageMusicButton" onclick="togglePageMusic()" style="
-position:fixed;
-right:20px;
-bottom:20px;
-z-index:999999;
-padding:13px 18px;
-border:1px solid #00d9ff;
-border-radius:30px;
-background:#071522;
-color:#00d9ff;
-font-weight:bold;
-box-shadow:0 0 15px rgba(0,217,255,.35);
-cursor:pointer;">
-🎵 PLAY MUSIC
-</button>
+
+
 
 
 
@@ -945,20 +929,4 @@ revealOnScroll();
 
 
 
-<script>
-const pageMusic = document.getElementById("pageMusic");
-const pageMusicButton = document.getElementById("pageMusicButton");
 
-function togglePageMusic(){
-  if(pageMusic.paused){
-    pageMusic.play().then(()=>{
-      pageMusicButton.textContent = "⏸ PAUSE MUSIC";
-    }).catch(()=>{
-      pageMusicButton.textContent = "🎵 PLAY MUSIC";
-    });
-  }else{
-    pageMusic.pause();
-    pageMusicButton.textContent = "🎵 PLAY MUSIC";
-  }
-}
-</script>

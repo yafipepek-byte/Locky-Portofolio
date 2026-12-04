@@ -102,36 +102,55 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
 .music-global button:active{
   transform:scale(.95);
 }
+
+
+#musicButton{
+ position:fixed;
+ right:15px;
+ bottom:15px;
+ z-index:2147483647;
+ padding:13px 18px;
+ border:1px solid #00d9ff;
+ border-radius:30px;
+ background:#071522;
+ color:#00d9ff;
+ font-weight:bold;
+ box-shadow:0 0 15px rgba(0,217,255,.35);
+ cursor:pointer;
+ touch-action:manipulation;
+}
+#pageViewer{
+ position:fixed;inset:0;width:100%;height:100%;
+ border:0;display:none;background:#05070c;z-index:999;
+}
+#pageViewer.active{display:block}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="container" id="menuScreen">
  <div class="logo">LOCKY PORTFOLIO</div>
  <h1>WELCOME TO <span>LOCKY</span></h1>
  <p class="desc">Satu tempat untuk mengenal profil, menjelajahi aplikasi,<br>dan membaca Al-Qur'an digital.</p>
 
-<div class="music-global">
-  <button id="musicButton" onclick="toggleMusic()">🎵 PLAY MUSIC</button>
-  <audio id="globalMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-</div> 
+<audio id="globalMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio> 
 <div class="menu">
-<a class="card" href="profil.html">
+<a class="card" href="profil.html" onclick="openPage('profil.html');return false;">
    <div class="number">01 / PROFILE</div>
    <h2>Profil</h2>
    <p>Kenali identitas, keahlian, pengalaman, dan proyek Locky.</p>
    <span class="open">BUKA HALAMAN →</span>
   </a>
 
-  <a class="card" href="apps.html">
+  <a class="card" href="apps.html" onclick="openPage('apps.html');return false;">
    <div class="number">02 / APPLICATIONS</div>
    <h2>Apps</h2>
    <p>Jelajahi kumpulan aplikasi, tools, dan berbagai proyek digital.</p>
    <span class="open">BUKA HALAMAN →</span>
   </a>
 
-  <a class="card" href="quran.html">
+  <a class="card" href="quran.html" onclick="openPage('quran.html');return false;">
    <div class="number">03 / QURAN DIGITAL</div>
    <h2>Al-Qur'an</h2>
    <p>Baca surat Al-Qur'an lengkap dengan terjemahan dan audio.</p>
@@ -142,6 +161,8 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
  <footer>© 2026 LOCKY PORTFOLIO · ALL RIGHTS RESERVED</footer>
 
 </div>
+<iframe id="pageViewer" title="LOCKY Pages"></iframe>
+<button id="musicButton" onclick="toggleMusic()">🎵 PLAY MUSIC</button>
 <script>
 const globalMusic = document.getElementById("globalMusic");
 const musicButton = document.getElementById("musicButton");
@@ -160,11 +181,30 @@ function toggleMusic(){
 }
 
 window.addEventListener("message",function(event){
-  if(event.data && event.data.type==="QURAN_AUDIO_PLAY"){
+  if(!event.data) return;
+
+  if(event.data.type==="TOGGLE_GLOBAL_MUSIC"){
+    toggleMusic();
+  }
+
+  if(event.data.type==="QURAN_AUDIO_PLAY"){
     globalMusic.pause();
     musicButton.textContent="🎵 PLAY MUSIC";
   }
 });
+
+function openPage(page){
+  document.getElementById("menuScreen").style.display="none";
+  const frame=document.getElementById("pageViewer");
+  frame.classList.add("active");
+  frame.src=page;
+}
+function goHome(){
+  const frame=document.getElementById("pageViewer");
+  frame.src="";
+  frame.classList.remove("active");
+  document.getElementById("menuScreen").style.display="block";
+}
 </script>
 </body>
 </html>

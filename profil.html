@@ -500,6 +500,45 @@ nav a{
     to { width: 100%; }
 }
 </style>
+
+<style id="locky-neon-profile">
+#particles {
+ position:fixed!important;inset:0;width:100%;height:100%;
+ z-index:0!important;pointer-events:none;opacity:.85;
+}
+nav{z-index:1000!important;box-shadow:0 5px 25px #008cff22;border-bottom:1px solid #00cfff55}
+section,footer,.quote{position:relative;z-index:1}
+.hero h1{
+ color:#f5fdff;
+ text-shadow:0 0 10px #00dfff,0 0 25px #009dff,0 0 55px #0077ff;
+ animation:lockyGlow 2.5s ease-in-out infinite alternate;
+}
+@keyframes lockyGlow{
+ from{text-shadow:0 0 8px #00dfff,0 0 20px #009dff}
+ to{text-shadow:0 0 18px #00eaff,0 0 45px #008cff,0 0 70px #005eff}
+}
+.logo{color:#eaffff;text-shadow:0 0 14px #00cfff}
+nav a:hover{color:#5deaff;text-shadow:0 0 12px #00cfff}
+.card,.skill,.project{
+ position:relative;
+ background:linear-gradient(145deg,#101e30ee,#080f1bee);
+ border-color:#00bfff44;
+ box-shadow:0 0 18px #008cff18,inset 0 0 18px #00cfff08;
+ transition:.35s;
+}
+.card:hover,.skill:hover,.project:hover{
+ border-color:#00dfff;
+ box-shadow:0 0 18px #00cfff66,0 0 38px #0077ff33;
+}
+.section-title h2{ text-shadow:0 0 18px #009dff88 }
+.section-title span,.typing,.project small{ text-shadow:0 0 12px #00cfff88 }
+.btn{box-shadow:0 0 14px #00cfff33}
+.btn:hover{box-shadow:0 0 25px #00cfff99}
+#digital-clock{border:1px solid #00cfff66;box-shadow:0 0 18px #008cff44}
+@media(max-width:800px){#particles{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
+</style>
+
 </head>
 
 <div id="digital-clock">00:00:00</div>
@@ -934,3 +973,55 @@ revealOnScroll();
 
 
 
+
+
+<script id="locky-profile-particles">
+(()=>{
+ const c=document.getElementById("particles");
+ if(!c||c.dataset.running==="yes")return;
+ const x=c.getContext("2d");
+ if(!x)return;
+ c.dataset.running="yes";
+ let w,h,d=[],raf=0;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function resize(){
+  const ratio=Math.min(devicePixelRatio||1,1.5);
+  w=innerWidth;h=innerHeight;
+  c.width=w*ratio;c.height=h*ratio;
+  c.style.width=w+"px";c.style.height=h+"px";
+  x.setTransform(ratio,0,0,ratio,0,0);
+  d=Array.from({length:w<600?28:48},()=>({
+   x:Math.random()*w,y:Math.random()*h,
+   vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,
+   r:Math.random()*1.5+.7
+  }));
+ }
+ function draw(){
+  x.clearRect(0,0,w,h);
+  d.forEach((a,i)=>{
+   if(!reduced){
+    a.x+=a.vx;a.y+=a.vy;
+    if(a.x<0||a.x>w)a.vx*=-1;
+    if(a.y<0||a.y>h)a.vy*=-1;
+   }
+   x.beginPath();x.arc(a.x,a.y,a.r,0,Math.PI*2);
+   x.fillStyle="#55dcff";x.shadowBlur=12;x.shadowColor="#00cfff";x.fill();
+   x.shadowBlur=0;
+   for(let j=i+1;j<d.length;j++){
+    const b=d[j],dx=a.x-b.x,dy=a.y-b.y;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<110){
+     x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
+     x.strokeStyle="rgba(0,190,255,"+((1-dist/110)*.22)+")";
+     x.lineWidth=.7;x.stroke();
+    }
+   }
+  });
+  if(!reduced)raf=requestAnimationFrame(draw);
+ }
+ addEventListener("resize",()=>{
+  cancelAnimationFrame(raf);resize();draw();
+ });
+ resize();draw();
+})();
+</script>

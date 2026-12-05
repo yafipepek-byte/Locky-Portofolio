@@ -119,15 +119,63 @@ footer{
  .hero{padding:35px 15px}
  .arabic{font-size:27px}
 }
-#loading-screen{position:fixed;inset:0;background:#050816;z-index:999999;display:flex;align-items:center;justify-content:center;text-align:center;color:white;transition:opacity .7s}
-#loading-screen h2{color:#00d9ff;letter-spacing:4px}
-#loading-screen p{color:#aaa;margin-top:12px;letter-spacing:3px}
+#loading-screen{
+ position:fixed;inset:0;background:radial-gradient(circle at center,#102b48,#050816 70%);
+ z-index:999999;display:flex;align-items:center;justify-content:center;
+ text-align:center;color:white;transition:opacity .7s;
+}
+.loading-content{padding:25px}
+.loading-profile{
+ width:150px;height:150px;margin:0 auto 25px;
+ position:relative;display:flex;align-items:center;justify-content:center;
+}
+.loading-profile img{
+ width:125px;height:125px;border-radius:50%;object-fit:cover;
+ border:3px solid #00d9ff;
+ box-shadow:0 0 15px #00d9ff,0 0 35px #007bff,0 0 60px #007bff66;
+}
+.loading-ring{
+ position:absolute;inset:0;border:3px solid transparent;
+ border-top-color:#00d9ff;border-right-color:#168dff;
+ border-radius:50%;animation:spin 1.5s linear infinite;
+ box-shadow:0 0 12px #00d9ff55;
+}
+#loading-screen h2{
+ color:#00d9ff;letter-spacing:5px;
+ text-shadow:0 0 12px #00d9ff,0 0 28px #007bff;
+}
+#loading-screen p{color:#b5dfff;margin-top:12px;letter-spacing:2px;font-size:11px}
+.loading-bar{
+ width:210px;height:4px;background:#17243a;
+ margin:25px auto 0;border-radius:10px;overflow:hidden;
+}
+.loading-progress{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#007bff,#00d9ff,#fff);
+ box-shadow:0 0 15px #00d9ff;
+ animation:quranLoad 2.5s ease forwards;
+}
+@keyframes quranLoad{to{width:100%}}
+@media(prefers-reduced-motion:reduce){
+ .loading-ring{animation:none}
+ .loading-progress{animation:none;width:100%}
+}
 .quran-loader{width:100px;height:100px;border:4px solid #17243a;border-top:4px solid #00d9ff;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 25px}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div id="loading-screen"><div><div class="quran-loader"></div><h2>LOCKY QURAN</h2><p>LOADING AL-QURAN DIGITAL...</p></div></div>
+<div id="loading-screen">
+ <div class="loading-content">
+  <div class="loading-profile">
+   <div class="loading-ring"></div>
+   <img src="profile.jpg" alt="LOCKY PROFILE">
+  </div>
+  <h2>LOCKY QURAN</h2>
+  <p>LOADING AL-QURAN DIGITAL...</p>
+  <div class="loading-bar"><div class="loading-progress"></div></div>
+ </div>
+</div>
 <canvas id="particles"></canvas>
 
 <nav>
@@ -294,7 +342,7 @@ function animate(){
 addEventListener('resize',resize);
 resize();animate();
 loadSurah();
-setTimeout(function(){const l=document.getElementById("loading-screen");if(l){l.style.opacity="0";setTimeout(function(){l.style.display="none";},700);}},2000);
+setTimeout(function(){const l=document.getElementById("loading-screen");if(l){l.style.opacity="0";setTimeout(function(){l.style.display="none";},700);}},2500);
 </script>
 </body>
 </html>

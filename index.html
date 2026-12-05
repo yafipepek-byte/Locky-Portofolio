@@ -15,10 +15,10 @@ body:before{
  content:"";position:fixed;inset:0;z-index:-1;
  background:radial-gradient(circle at 50% 20%,#07334b 0%,#05070c 65%);
 }
-.container{width:100%;max-width:950px;text-align:center}
-.logo{font-size:14px;letter-spacing:8px;color:#00d9ff;font-weight:bold}
+.container{width:100%;max-width:950px;text-align:center;position:relative;z-index:2}
+.logo{font-size:14px;letter-spacing:8px;color:#00d9ff;font-weight:bold;text-shadow:0 0 12px #00d9ff,0 0 28px #007bff}
 h1{font-size:clamp(35px,8vw,65px);margin:20px 0 10px}
-h1 span{color:#00d9ff}
+h1 span{color:#00d9ff;text-shadow:0 0 12px #00d9ff,0 0 30px #007bff}
 .desc{color:#8995a8;font-size:14px;line-height:1.7}
 .menu{
  display:grid;grid-template-columns:repeat(3,1fr);
@@ -28,17 +28,17 @@ h1 span{color:#00d9ff}
  text-decoration:none;color:white;text-align:left;
  padding:30px 23px;border:1px solid #173b4b;
  border-radius:18px;background:rgba(10,22,33,.75);
- transition:.3s;min-height:190px;
+ transition:.3s;min-height:190px;position:relative;overflow:hidden;backdrop-filter:blur(12px);box-shadow:0 0 15px rgba(0,217,255,.06),inset 0 0 20px rgba(0,217,255,.025);
 }
 .card:hover{
  transform:translateY(-8px);border-color:#00d9ff;
- box-shadow:0 10px 35px #00d9ff22;
+ box-shadow:0 10px 35px #00d9ff44,0 0 25px #00d9ff33,inset 0 0 20px #00d9ff12;
 }
 .number{font-size:12px;color:#00d9ff;letter-spacing:3px}
 .card h2{font-size:23px;margin:25px 0 10px}
 .card p{font-size:13px;color:#8995a8;line-height:1.6}
 .open{display:inline-block;margin-top:20px;color:#00d9ff;font-size:12px}
-footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
+footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px;text-shadow:0 0 10px #00d9ff33}
 @media(max-width:650px){
  .menu{grid-template-columns:1fr;margin-top:35px}
  .card{min-height:145px}
@@ -115,9 +115,27 @@ footer{margin-top:65px;color:#596779;font-size:11px;letter-spacing:2px}
  border:0;display:none;background:#05070c;z-index:999;
 }
 #pageViewer.active{display:block}
+
+.card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(120deg,transparent,rgba(0,217,255,.09),transparent);
+ transform:translateX(-120%);transition:transform .7s;
+}
+.card:hover:before{transform:translateX(120%)}
+.card h2{text-shadow:0 0 12px rgba(0,217,255,.25)}
+.logo{animation:neonPulse 3s ease-in-out infinite alternate}
+@keyframes neonPulse{
+ from{filter:brightness(.8)}
+ to{filter:brightness(1.5)}
+}
+@media(prefers-reduced-motion:reduce){
+ .logo{animation:none}
+ .card,.card:before{transition:none}
+}
 </style>
 </head>
 <body>
+<canvas id="mainParticles" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
 
 <div id="loader">
  <canvas id="cv"></canvas>
@@ -302,6 +320,50 @@ function goHome(){
   if(!selesai||t<DURASI_MS+1200)raf=requestAnimationFrame(loop);
  }
  raf=requestAnimationFrame(loop);
+})();
+</script>
+
+
+<script>
+(function(){
+ const canvas=document.getElementById("mainParticles");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ let dots=[],w=0,h=0,raf=0;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ function resize(){
+  w=canvas.width=innerWidth;
+  h=canvas.height=innerHeight;
+  const count=innerWidth<650?22:38;
+  dots=Array.from({length:count},()=>({
+   x:Math.random()*w,y:Math.random()*h,
+   r:Math.random()*1.5+.4,
+   v:Math.random()*.25+.08,
+   phase:Math.random()*6
+  }));
+ }
+ function draw(t){
+  ctx.clearRect(0,0,w,h);
+  dots.forEach(p=>{
+   const glow=.35+.45*Math.sin(t/900+p.phase);
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle="rgba(0,217,255,"+glow+")";
+   ctx.shadowColor="#00d9ff";
+   ctx.shadowBlur=8;
+   ctx.fill();
+   ctx.shadowBlur=0;
+   if(!reduced){
+    p.y-=p.v;
+    if(p.y<0){p.y=h;p.x=Math.random()*w}
+   }
+  });
+  if(!reduced)raf=requestAnimationFrame(draw);
+ }
+ addEventListener("resize",resize);
+ resize();
+ draw(0);
 })();
 </script>
 
